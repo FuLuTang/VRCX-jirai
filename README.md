@@ -6,6 +6,8 @@
 
 </div>
 
+> **迁移提示：旧版 VRCX-jirai 已停止更新。** 推荐使用基于 VRCX-0 的新版 [VRCX-0-jirai 下载页面](https://github.com/FuLuTang/VRCX-0-jirai/releases)。新版首次启动时会自动从旧版 VRCX 迁移数据。旧版自动更新不会安装新版，请手动下载安装。
+
 这是 [VRCX](https://github.com/vrcx-team/VRCX) 的魔改分支，旨在优化体验，修复漏洞，补全功能。
 
 ## 此版本不再维护

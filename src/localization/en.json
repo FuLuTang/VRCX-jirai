@@ -1,5 +1,13 @@
 {
     "language": "English (en)",
+    "migration_notice": {
+        "title": "Migrated to VRCX-0-jirai",
+        "description": "The legacy VRCX-jirai is no longer updated. The new VRCX-0-jirai is based on VRCX-0 and automatically migrates data from legacy VRCX on its first launch.",
+        "manual": "The legacy automatic updater cannot install the new app. Please download and install it manually.",
+        "banner": "The legacy version is no longer updated. The new app, based on VRCX-0, automatically migrates legacy VRCX data on first launch.",
+        "download": "Download the new version",
+        "dismiss": "Don’t remind me again this session"
+    },
     "translator": "-",
     "common": {
         "no_data": "No data",

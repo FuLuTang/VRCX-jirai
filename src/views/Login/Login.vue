@@ -32,6 +32,13 @@
             </DropdownMenu>
         </div>
         <div class="x-login">
+            <Alert variant="warning" class="mb-3">
+                <AlertTitle>{{ t('migration_notice.title') }}</AlertTitle>
+                <AlertDescription>
+                    {{ t('migration_notice.banner') }}
+                    <button class="underline cursor-pointer" type="button" @click="openExternalLink('https://github.com/FuLuTang/VRCX-0-jirai/releases')">{{ t('migration_notice.download') }}</button>
+                </AlertDescription>
+            </Alert>
             <Alert
                 v-if="vrcStatusStore.hasIssue"
                 :variant="vrcStatusStore.isMajor ? 'destructive' : 'warning'"

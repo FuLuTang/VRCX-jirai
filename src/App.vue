@@ -15,6 +15,7 @@
             <DatabaseUpgradeDialog></DatabaseUpgradeDialog>
 
             <VRCXUpdateDialog></VRCXUpdateDialog>
+            <MigrationNoticeDialog></MigrationNoticeDialog>
         </div>
         <div id="x-dialog-portal" class="x-dialog-portal"></div>
     </TooltipProvider>
@@ -40,6 +41,7 @@
     import OtpDialogModal from './components/ui/dialog/OtpDialogModal.vue';
     import PromptDialogModal from './components/ui/dialog/PromptDialogModal.vue';
     import VRCXUpdateDialog from './components/dialogs/VRCXUpdateDialog.vue';
+    import MigrationNoticeDialog from './components/dialogs/MigrationNoticeDialog.vue';
 
     import '@/styles/globals.css';
 

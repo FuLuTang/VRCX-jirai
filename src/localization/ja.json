@@ -1,5 +1,13 @@
 {
     "language": "日本語 (ja)",
+    "migration_notice": {
+        "title": "VRCX-0-jirai へ移行しました",
+        "description": "旧版 VRCX-jirai の更新は終了しました。VRCX-0 をベースにした新版 VRCX-0-jirai は、初回起動時に旧版 VRCX からデータを自動的に移行します。",
+        "manual": "旧版の自動更新では新版はインストールされません。手動でダウンロードしてインストールしてください。",
+        "banner": "旧版の更新は終了しました。VRCX-0 をベースにした新版は、初回起動時に旧版 VRCX のデータを自動的に移行します。",
+        "download": "新版をダウンロード",
+        "dismiss": "今回は再表示しない"
+    },
     "translator": "Assault1892, Yuu198, paralleltree, kazu3jp, Cayahuanca, ecto0310, Map1en, neco222",
     "common": {
         "no_data": "データがありません",
