@@ -419,7 +419,7 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
         }
     }
     function updateProgressText() {
-        if (LINUX && updateProgress.value === 100) {
+        if (updateProgress.value === 100) {
             return t('message.vrcx_updater.checking_hash');
         }
         return `${updateProgress.value}%`;

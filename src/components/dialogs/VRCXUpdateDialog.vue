@@ -67,12 +67,12 @@
                 </Button>
                 <Button
                     variant="default"
-                    v-if="VRCXUpdateDialog.release && VRCXUpdateDialog.release !== pendingVRCXInstall"
+                    v-if="VRCXUpdateDialog.release !== pendingVRCXInstall"
                     :disabled="updateInProgress"
                     @click="installVRCXUpdate">
                     {{ t('dialog.vrcx_updater.download') }}
                 </Button>
-                <Button variant="default" v-if="!updateInProgress && pendingVRCXInstall && VRCXUpdateDialog.release === pendingVRCXInstall" @click="restartVRCX(true)">
+                <Button variant="default" v-if="!updateInProgress && pendingVRCXInstall" @click="restartVRCX(true)">
                     {{ t('dialog.vrcx_updater.install') }}
                 </Button>
             </DialogFooter>
