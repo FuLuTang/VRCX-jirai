@@ -23,7 +23,8 @@
     import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
     import { openExternalLink } from '@/shared/utils';
 
-    const releasesUrl = 'https://github.com/FuLuTang/VRCX-0-jirai/releases';
+    import { GITHUB_RELEASES_URL as releasesUrl } from '@/shared/constants/settings';
+
     const visible = ref(true);
     const { t } = useI18n();
 </script>

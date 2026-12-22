@@ -36,7 +36,7 @@
                 <AlertTitle>{{ t('migration_notice.title') }}</AlertTitle>
                 <AlertDescription>
                     {{ t('migration_notice.banner') }}
-                    <button class="underline cursor-pointer" type="button" @click="openExternalLink('https://github.com/FuLuTang/VRCX-0-jirai/releases')">{{ t('migration_notice.download') }}</button>
+                    <button class="underline cursor-pointer" type="button" @click="openExternalLink(GITHUB_RELEASES_URL)">{{ t('migration_notice.download') }}</button>
                 </AlertDescription>
             </Alert>
             <Alert
@@ -240,6 +240,7 @@
     } from '../../stores';
     import { getLanguageName, languageCodes, resolveSystemLanguage } from '../../localization';
     import { tForLocale } from '../../plugins';
+    import { GITHUB_RELEASES_URL } from '../../shared/constants/settings';
     import { openExternalLink } from '../../shared/utils';
 
     import configRepository from '../../services/config';

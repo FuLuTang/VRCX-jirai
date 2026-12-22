@@ -253,14 +253,9 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
             }
             if (
                 WINDOWS &&
-                asset.name.endsWith('.exe') &&
-                (asset.content_type === 'application/x-msdownload' ||
-                    asset.content_type === 'application/x-msdos-program')
+                /^VRCX-0_[^_]+_windows_x86_64_setup.exe$/.test(asset.name)
             ) {
                 downloadUrl = asset.browser_download_url;
-                if (asset.digest && asset.digest.startsWith('sha256:')) {
-                    hashString = asset.digest.replace('sha256:', '');
-                }
                 size = asset.size;
                 break;
             }
@@ -284,21 +279,9 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
             return false;
         }
         await loadBranchVersions();
-        const latestVersionName = VRCXUpdateDialog.value.release;
-        if (latestVersionName) {
-            latestAppVersion.value = latestVersionName;
-            // Strip "VRCX-Jirai " or "VRCX-Jirai Nightly " prefix for comparison
-            const currentVersionStripped = currentVersion.value
-                .replace(/^VRCX-Jirai(?:\s+Nightly)?\s+/, '')
-                .replace(/^v/, '')
-                .trim();
-            const latestVersionStripped = latestVersionName
-                .replace(/^v/, '')
-                .trim();
-            if (latestVersionStripped !== currentVersionStripped) {
-                pendingVRCXUpdate.value = true;
-            }
-        }
+        // VRCX-0 uses a separate version scheme from the legacy date builds.
+        latestAppVersion.value = VRCXUpdateDialog.value.release;
+        pendingVRCXUpdate.value = Boolean(latestAppVersion.value);
         return true;
     }
     async function showVRCXUpdateDialog() {
@@ -337,8 +320,7 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
             return;
         }
         logWebRequest('[EXTERNAL GET]', url, `(${response.status})`, json);
-        const releases = [];
-        if (typeof json !== 'object' || json.message) {
+        if (!Array.isArray(json)) {
             toast.error(
                 t('message.vrcx_updater.failed', {
                     message: json.message
@@ -346,25 +328,17 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
             );
             return;
         }
-        for (const release of json) {
-            if (release.prerelease) {
-                continue;
-            }
-            assetLoop: for (const asset of release.assets) {
-                if (asset.state === 'uploaded') {
-                    releases.push(release);
-                    break assetLoop;
-                }
-            }
-        }
-        D.releases = releases;
-        const latestRelease = releases.length > 0 ? releases[0] : (json.length > 0 ? json[0] : null);
-        D.release = latestRelease ? (latestRelease.tag_name || latestRelease.name) : '';
-        VRCXUpdateDialog.value.updatePendingIsLatest = false;
-        if (D.release === pendingVRCXInstall.value) {
-            // update already downloaded and latest version
-            VRCXUpdateDialog.value.updatePendingIsLatest = true;
-        }
+        const prerelease = branch.value === 'Nightly';
+        D.releases = json.filter(
+            (release) =>
+                !release.draft &&
+                release.prerelease === prerelease &&
+                release.tag_name &&
+                getAssetOfInterest(release.assets).downloadUrl
+        );
+        D.release = D.releases[0]?.tag_name || '';
+        D.updatePendingIsLatest =
+            Boolean(D.release) && D.release === pendingVRCXInstall.value;
         setBranch(branch.value);
     }
     async function downloadVRCXUpdate(
@@ -397,7 +371,7 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
     }
     function installVRCXUpdate() {
         for (const release of VRCXUpdateDialog.value.releases) {
-            if ((release.tag_name || release.name) !== VRCXUpdateDialog.value.release) {
+            if (release.tag_name !== VRCXUpdateDialog.value.release) {
                 continue;
             }
             const { downloadUrl, hashString, size } = getAssetOfInterest(
@@ -406,7 +380,7 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
             if (!downloadUrl) {
                 return;
             }
-            const releaseName = release.name;
+            const releaseName = release.tag_name;
             downloadVRCXUpdate(downloadUrl, hashString, size, releaseName);
             break;
         }
@@ -445,7 +419,7 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
         }
     }
     function updateProgressText() {
-        if (updateProgress.value === 100) {
+        if (LINUX && updateProgress.value === 100) {
             return t('message.vrcx_updater.checking_hash');
         }
         return `${updateProgress.value}%`;
